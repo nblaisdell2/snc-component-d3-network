@@ -167,7 +167,7 @@ export function drawChart(container, props, dispatch) {
 
 	// ----- normalize look-and-feel props -----
 	const backgroundColor = props.backgroundColor || 'transparent';
-	const fontFamily = props.fontFamily || 'inherit';
+	const fontFamily = props.chartFontFamily || 'inherit';
 	const chartTitle = props.chartTitle || '';
 	const titleColor = props.titleColor || '#374151';
 	const titleFontSize = num(props.titleFontSize, 18);
@@ -188,7 +188,7 @@ export function drawChart(container, props, dispatch) {
 	const linkWidthField = isBlank(props.linkWidthField) ? '' : String(props.linkWidthField);
 	const linkColor = props.linkColor || '#cbd5e1';
 	const linkOpacity = Math.max(0, Math.min(1, num(props.linkOpacity, 0.6)));
-	const directed = props.directed === true;
+	const directed = props.directedLinks === true;
 	const linkColorMode = ['source', 'target', 'gradient', 'static'].includes(props.linkColorMode) ? props.linkColorMode : 'static';
 	const linkCurvature = Math.max(0, Math.min(1, num(props.linkCurvature, 0)));
 	const linkHoverOpacity = Math.max(0, Math.min(1, num(props.linkHoverOpacity, 0.75)));
@@ -203,13 +203,18 @@ export function drawChart(container, props, dispatch) {
 	const nodeLabelFontSize = num(props.nodeLabelFontSize, 12);
 	const nodeLabelColor = props.nodeLabelColor || '#374151';
 
-	const showNodeValues = props.showNodeValues === true;
+	// Data labels = the node's value drawn inside each circle. Props follow the
+	// standardized data-label naming (showDataLabels / dataLabelFontSize /
+	// dataLabelColor / dataLabelFormat); the older node-value names are still read
+	// as a fallback so pre-existing bindings keep working.
+	const showDataLabels = props.showDataLabels === true || props.showNodeValues === true;
 	const nodeValueField = isBlank(props.nodeValueField) ? 'value' : String(props.nodeValueField);
-	const nodeValueFontSize = Math.max(4, num(props.nodeValueFontSize, 9));
-	const nodeValueColor = props.nodeValueColor || '#ffffff';
+	const dataLabelFontSize = Math.max(4, num(props.dataLabelFontSize, num(props.nodeValueFontSize, 9)));
+	const dataLabelColor = props.dataLabelColor || props.nodeValueColor || '#ffffff';
+	const dataLabelFormat = isBlank(props.dataLabelFormat) ? props.nodeValueFormat : props.dataLabelFormat;
 	let valueFormatter = null;
-	if (!isBlank(props.nodeValueFormat)) {
-		try { valueFormatter = d3format(String(props.nodeValueFormat)); } catch (e) { valueFormatter = null; }
+	if (!isBlank(dataLabelFormat)) {
+		try { valueFormatter = d3format(String(dataLabelFormat)); } catch (e) { valueFormatter = null; }
 	}
 
 	const enableZoom = props.enableZoom !== false;
@@ -219,13 +224,13 @@ export function drawChart(container, props, dispatch) {
 
 	const colorScheme = props.colorScheme || 'category10';
 	const useSeriesColors = props.useSeriesColors !== false;
-	const customPalette = Array.isArray(props.colorPalette) && props.colorPalette.length
-		? props.colorPalette.map((c) => String(c))
+	const customPalette = Array.isArray(props.customColorPalette) && props.customColorPalette.length
+		? props.customColorPalette.map((c) => String(c))
 		: ['#2E93fA', '#66DA26', '#546E7A', '#E91E63', '#FF9800', '#9C27B0'];
 
 	const dropShadow = props.dropShadow !== false;
-	const shadowColor = props.shadowColor || 'rgba(0,0,0,0.25)';
-	const shadowBlur = Math.max(0, num(props.shadowBlur, 4));
+	const shadowColor = props.dropShadowColor || 'rgba(0,0,0,0.25)';
+	const shadowBlur = Math.max(0, num(props.blurAmountPx, 4));
 
 	const animationDuration = Math.max(0, num(props.animationDuration, 800));
 	const animate = props.animate !== false && animationDuration > 0;
@@ -237,7 +242,7 @@ export function drawChart(container, props, dispatch) {
 	const hoverDimOthers = props.hoverDimOthers === true;
 
 	const legendInteractive = props.legendInteractive === true;
-	const showLegend = props.showLegend !== false;
+	const showLegend = props.legendShow !== false;
 	const legendPosition = ['top', 'right', 'bottom'].includes(props.legendPosition) ? props.legendPosition : 'bottom';
 	const legendFontSize = num(props.legendFontSize, 12);
 
@@ -258,7 +263,7 @@ export function drawChart(container, props, dispatch) {
 	nodes.forEach((n) => { visibleIds[n.id] = true; });
 	const links = allLinks.filter((l) => visibleIds[l.source] && visibleIds[l.target]);
 
-	const showTooltip = props.showTooltip !== false;
+	const showTooltip = props.tooltipShow !== false;
 	const tooltipTemplate = isBlank(props.tooltipTemplate)
 		? '{swatch}<strong>{label}</strong><br/>{group}'
 		: props.tooltipTemplate;
@@ -317,7 +322,7 @@ export function drawChart(container, props, dispatch) {
 	const rect = container.getBoundingClientRect();
 	const measuredW = Math.floor(rect.width) || container.clientWidth || 0;
 	const width = Math.max(220, measuredW || 600);
-	const height = Math.max(120, num(props.chartHeight, 420));
+	const height = Math.max(120, num(props.height, 420));
 
 	// ----- root svg + background click target -----
 	const svg = root
@@ -527,16 +532,16 @@ export function drawChart(container, props, dispatch) {
 			? valueFormatter(numV)
 			: String(Number.isFinite(numV) ? numV : rawV);
 		// crude width estimate (~0.6em per char) so text never overflows the circle
-		return (text.length * nodeValueFontSize * 0.6 > radiusOf(d) * 2 - 4) ? '' : text;
+		return (text.length * dataLabelFontSize * 0.6 > radiusOf(d) * 2 - 4) ? '' : text;
 	};
-	const valueSel = showNodeValues
+	const valueSel = showDataLabels
 		? plot.append('g').attr('class', 'nc-values').style('pointer-events', 'none')
 			.selectAll('text').data(nodes).join('text')
 			.attr('class', 'nc-value')
 			.attr('text-anchor', 'middle')
 			.attr('dominant-baseline', 'central')
-			.attr('fill', nodeValueColor)
-			.style('font-size', `${nodeValueFontSize}px`)
+			.attr('fill', dataLabelColor)
+			.style('font-size', `${dataLabelFontSize}px`)
 			.style('font-family', fontFamily)
 			.style('font-weight', '600')
 			.text(valueTextOf)

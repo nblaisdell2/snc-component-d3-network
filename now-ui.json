@@ -1,6 +1,6 @@
 {
   "components": {
-    "x-2114311-network-chart-uic": {
+    "x-1295779-network-chart-uic": {
       "innerComponents": [],
       "uiBuilder": {
         "associatedTypes": ["global.core", "global.landing-page"],
@@ -80,14 +80,14 @@
           "defaultValue": 0
         },
         {
-          "name": "chartHeight",
+          "name": "height",
           "label": "Display \u00b7 Chart height (px)",
           "description": "Height of the chart in pixels.",
           "fieldType": "number",
           "defaultValue": 420
         },
         {
-          "name": "fontFamily",
+          "name": "chartFontFamily",
           "label": "Display \u00b7 Base font family",
           "description": "CSS font-family for chart text. Blank = inherit from the page.",
           "fieldType": "string",
@@ -187,14 +187,14 @@
           "defaultValue": true
         },
         {
-          "name": "shadowColor",
+          "name": "dropShadowColor",
           "label": "Drop shadow · Shadow color (when drop shadow on)",
           "description": "Color of the column drop shadow (supports rgba).",
           "fieldType": "string",
           "defaultValue": "rgba(0,0,0,0.25)"
         },
         {
-          "name": "shadowBlur",
+          "name": "blurAmountPx",
           "label": "Drop shadow · Shadow blur (when drop shadow on)",
           "description": "Blur radius of the drop shadow, in pixels.",
           "fieldType": "number",
@@ -327,7 +327,7 @@
           "defaultValue": 0.6
         },
         {
-          "name": "directed",
+          "name": "directedLinks",
           "label": "Links \u00b7 Directed (arrowheads)",
           "description": "Draw arrowheads at the target end of each link to show direction.",
           "fieldType": "boolean",
@@ -435,37 +435,37 @@
           "defaultValue": "#374151"
         },
         {
-          "name": "showNodeValues",
-          "label": "Labels \u00b7 Show node totals",
-          "description": "Draw the node's value centered inside each circle. Hidden automatically when the text would not fit the circle.",
+          "name": "showDataLabels",
+          "label": "Labels \u00b7 Show data labels",
+          "description": "Draw the data label (the node's value) centered inside each circle. Hidden automatically when the text would not fit the circle.",
           "fieldType": "boolean",
           "defaultValue": false
         },
         {
           "name": "nodeValueField",
-          "label": "Labels \u00b7 Value field",
-          "description": "Node field whose value is drawn inside the circle (e.g. \"value\"). Blank = \"value\".",
+          "label": "Labels \u00b7 Data label field",
+          "description": "Node field whose value is drawn inside the circle as the data label (e.g. \"value\"). Blank = \"value\".",
           "fieldType": "string",
           "defaultValue": "value"
         },
         {
-          "name": "nodeValueFontSize",
-          "label": "Labels \u00b7 Value font size (px)",
-          "description": "Font size of the in-node value text, in pixels.",
+          "name": "dataLabelFontSize",
+          "label": "Labels \u00b7 Data label font size (px)",
+          "description": "Font size of the in-node data label text, in pixels.",
           "fieldType": "number",
           "defaultValue": 9
         },
         {
-          "name": "nodeValueColor",
-          "label": "Labels \u00b7 Value color",
-          "description": "Text color of the in-node value. Default white reads well on the categorical node colors.",
+          "name": "dataLabelColor",
+          "label": "Labels \u00b7 Data label color",
+          "description": "Text color of the in-node data label. Default white reads well on the categorical node colors.",
           "fieldType": "string",
           "defaultValue": "#ffffff"
         },
         {
-          "name": "nodeValueFormat",
-          "label": "Labels \u00b7 Value format",
-          "description": "Optional d3-format specifier for numeric values, e.g. \",.0f\", \".1f\", \"~s\". Blank = raw value.",
+          "name": "dataLabelFormat",
+          "label": "Labels \u00b7 Data label format",
+          "description": "Optional d3-format specifier for numeric data labels, e.g. \",.0f\", \".1f\", \"~s\". Blank = raw value.",
           "fieldType": "string",
           "defaultValue": ""
         },
@@ -525,13 +525,13 @@
           "defaultValue": true
         },
         {
-          "name": "colorPalette",
+          "name": "customColorPalette",
           "label": "Colors \u00b7 Color palette",
           "description": "JSON array of CSS colors used to color node groups when 'Use per-node colors' is off and Color scheme is Custom, e.g. [\"#2E93fA\",\"#66DA26\"].",
           "fieldType": "json"
         },
         {
-          "name": "showLegend",
+          "name": "legendShow",
           "label": "Legend \u00b7 Show legend",
           "description": "Show a legend of node groups with color swatches.",
           "fieldType": "boolean",
@@ -567,7 +567,7 @@
           "defaultValue": false
         },
         {
-          "name": "showTooltip",
+          "name": "tooltipShow",
           "label": "Tooltip \u00b7 Show tooltip",
           "description": "Show a hover tooltip over each node.",
           "fieldType": "boolean",
@@ -607,6 +607,12 @@
           "description": "Tooltip font size, in pixels.",
           "fieldType": "number",
           "defaultValue": 12
+        },
+        {
+          "name": "displayConfig",
+          "label": "Data · Display config (Metrics Portal)",
+          "description": "Metrics Portal: the whole visualization configuration as ONE JSON object — the `display_config` returned by the Metrics Portal REST API. When this is non-empty it TAKES OVER: every individual property above is ignored, and any setting it does not specify falls back to that property's default (not to whatever is set in this panel). Leave it empty ({}) — the normal case in UI Builder — and the individual properties apply as usual. Keys are the ServiceNow column names in snake_case, e.g. {\"show_legend\": true, \"legend_position\": \"right\"}; camelCase keys also work. Chart data is never read from here — bind it to the data property instead.",
+          "fieldType": "json"
         }
       ],
       "actions": [
@@ -689,5 +695,5 @@
       ]
     }
   },
-  "scopeName": "x_2114311_net_0"
+  "scopeName": "x_1295779_net_0"
 }

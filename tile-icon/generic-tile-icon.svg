@@ -1,6 +1,12 @@
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M7 7V39C7 40.1 7.9 41 9 41H41" stroke="#474747" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M12 32L21 22L28 28L39 14" stroke="#474747" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="21" cy="22" r="2.6" fill="white" stroke="#474747" stroke-width="2"/>
-<circle cx="39" cy="14" r="2.6" fill="white" stroke="#474747" stroke-width="2"/>
+<path d="M24 26L12 14" stroke="#474747" stroke-width="2" stroke-linecap="round"/>
+<path d="M24 26L34 12" stroke="#474747" stroke-width="2" stroke-linecap="round"/>
+<path d="M24 26L11 36" stroke="#474747" stroke-width="2" stroke-linecap="round"/>
+<path d="M24 26L37 34" stroke="#474747" stroke-width="2" stroke-linecap="round"/>
+<path d="M12 14L34 12" stroke="#474747" stroke-width="2" stroke-linecap="round"/>
+<circle cx="12" cy="14" r="3.5" fill="white" stroke="#474747" stroke-width="2.5"/>
+<circle cx="34" cy="12" r="3.5" fill="white" stroke="#474747" stroke-width="2.5"/>
+<circle cx="11" cy="36" r="3.5" fill="white" stroke="#474747" stroke-width="2.5"/>
+<circle cx="37" cy="34" r="3.5" fill="white" stroke="#474747" stroke-width="2.5"/>
+<circle cx="24" cy="26" r="4.5" fill="#474747"/>
 </svg>

@@ -1,4 +1,4 @@
-import "../src/x-2114311-network-chart-uic";
+import "../src/x-1295779-network-chart-uic";
 import { mountDevHarness } from "./dev-harness";
 
 // Local dev-server entry — DEV ONLY, never deployed. Mounts the UI-Builder-style
@@ -9,4 +9,4 @@ mountDevHarness(document.body);
 
 // const el = document.createElement('DIV');
 // document.body.appendChild(el);
-// el.innerHTML = `<x-2114311-network-chart-uic></x-2114311-network-chart-uic>`;
+// el.innerHTML = `<x-1295779-network-chart-uic></x-1295779-network-chart-uic>`;
